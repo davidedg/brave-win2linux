@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Extracted key material — NEVER commit (kept only transiently on the user's machine)
+brave_appbound_key.hex
+brave_dpapi_key.hex
+*.hex
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

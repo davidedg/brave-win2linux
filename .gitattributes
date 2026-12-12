@@ -1,0 +1,7 @@
+# The tool runs on Linux but is edited from Windows too: keep LF everywhere
+# (Python and PowerShell accept LF on Windows), so no CRLF ever creeps in.
+* text=auto eol=lf
+*.py   text eol=lf
+*.ps1  text eol=lf
+*.md   text eol=lf
+*.toml text eol=lf

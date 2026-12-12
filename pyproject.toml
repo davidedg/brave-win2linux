@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brave-win2linux"
+version = "0.1.0"
+description = "Migrate a Brave browser profile from Windows to Brave Origin on Linux (cookies, sessions and passwords included)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "davidedg" }]
+keywords = ["brave", "chromium", "profile", "migration", "windows", "linux", "cookies"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = ["cryptography"]
+
+# On Fedora prefer the system packages (python3-dbus, python3-secretstorage,
+# python3-impacket, python3-pycryptodomex); these extras are for pip installs.
+[project.optional-dependencies]
+kwallet = ["dbus-python"]
+secretservice = ["SecretStorage"]
+offline = ["impacket", "pycryptodomex"]
+
+[project.scripts]
+brave-win2linux = "brave_migrate.ui.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/davidedg/brave-win2linux"
+Issues = "https://github.com/davidedg/brave-win2linux/issues"
+
+[tool.setuptools]
+packages = ["brave_migrate", "brave_migrate.core", "brave_migrate.ui"]
