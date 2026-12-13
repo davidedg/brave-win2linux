@@ -41,7 +41,10 @@ class KdialogFrontend(Frontend):
             stderr=subprocess.DEVNULL,
             text=True,
         )
-        out = res.stdout.strip() if (capture and res.stdout is not None) else ""
+        # Strip only the trailing newline kdialog appends, never spaces/tabs:
+        # a password may legitimately begin or end with whitespace, and a
+        # single-line field can hold no newline of its own.
+        out = res.stdout.rstrip("\r\n") if (capture and res.stdout is not None) else ""
         return res.returncode, out
 
     def _geom(self, lines, rows=0):
