@@ -180,7 +180,25 @@ def derive_keys_offline(inp, password, want_dpapi=True):
     info("Unlocking the user keys with the Windows password...")
     user_keys = _user_masterkeys(inp, password, D)
     if not user_keys:
-        raise MigrateError("No user masterkey could be decrypted: wrong Windows password?")
+        # We only reach here with the user masterkeys present but none
+        # decryptable by (SID, typed password). That single outcome has
+        # several possible causes and we cannot tell which one applies, so
+        # we list them rather than assert "wrong password".
+        raise MigrateError(
+            "Could not unlock the Windows user keys with that password.\n"
+            "\n"
+            "This can mean any of:\n"
+            "- the password is wrong, or was changed and not yet used to sign "
+            "in on this PC;\n"
+            "- the password was reset by an administrator (older keys then "
+            "become unrecoverable);\n"
+            "- this PC signs in without a typed password -- an emailed code, a "
+            "PIN or Windows Hello -- so no password can unlock the keys from "
+            "the disk at all.\n"
+            "\n"
+            "The tool cannot tell which of these it is. If you sign in to "
+            "Windows without typing a password, use the key file (.hex) "
+            "exported on Windows instead: that method does not require it.")
 
     info("Deriving the App-Bound key...")
     appbound = _recover_appbound(inp, sys_keys, user_keys, D)
